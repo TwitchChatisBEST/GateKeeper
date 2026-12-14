@@ -1,4 +1,4 @@
-# Twitch's Trading Tracker v10.10.0
+# GateKeeper v10.10.0
 
 Read-only Kraken crypto tracker focused on strict real-use decision support. It can show confirmed buy/exit setups, entry zones, invalidation, target/reward, blockers, BTC context, and execution rules. It cannot place trades, cannot modify orders, and does not guarantee profit.
 
