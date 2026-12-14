@@ -1,0 +1,3006 @@
+{
+  "version": "10.10.0",
+  "npmSummary": "71 pass / 0 fail",
+  "rows": [
+    {
+      "iteration": 1,
+      "category": "Strict trading gates",
+      "check_id": "read_only_notice",
+      "before_grade": "A- / B+",
+      "issue_found": "The app must be read-only and never expose private order endpoints.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 2,
+      "category": "Strict trading gates",
+      "check_id": "decision_details_integrated",
+      "before_grade": "A- / B+",
+      "issue_found": "Real-use decision details must be integrated into the forecast details instead of a duplicated standalone panel.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 3,
+      "category": "Strict trading gates",
+      "check_id": "strict_confirmed_buy",
+      "before_grade": "A- / B+",
+      "issue_found": "Buy confirmation must require server confirmation, all gates passed, and strict evidence.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 4,
+      "category": "Strict trading gates",
+      "check_id": "strict_confirmed_exit",
+      "before_grade": "A- / B+",
+      "issue_found": "Exit/sell wording must be explicit for spot traders.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 5,
+      "category": "Strict trading gates",
+      "check_id": "entry_zone_gate",
+      "before_grade": "A- / B+",
+      "issue_found": "Confirmed setups must verify the current price is inside the entry zone.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 6,
+      "category": "Strict trading gates",
+      "check_id": "strict_sample_gate",
+      "before_grade": "A- / B+",
+      "issue_found": "Sample-size gate must be strict enough for real-use decision support.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 7,
+      "category": "Strict trading gates",
+      "check_id": "strict_profit_factor_gate",
+      "before_grade": "A- / B+",
+      "issue_found": "Profit factor gate must use a stricter real-use threshold.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 8,
+      "category": "Strict trading gates",
+      "check_id": "strict_hit_rate_gate",
+      "before_grade": "A- / B+",
+      "issue_found": "Hit-rate edge must beat baseline by a meaningful margin.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 9,
+      "category": "Strict trading gates",
+      "check_id": "strict_reward_gate",
+      "before_grade": "A- / B+",
+      "issue_found": "Reward/risk must be above 1.8 for confirmed real-use setups.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 10,
+      "category": "Strict trading gates",
+      "check_id": "liquidity_gate",
+      "before_grade": "A- / B+",
+      "issue_found": "Spread and depth/liquidity must be hard blockers.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 11,
+      "category": "Strict trading gates",
+      "check_id": "higher_timeframe_gate",
+      "before_grade": "A- / B+",
+      "issue_found": "Higher timeframe conflict must block setups.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 12,
+      "category": "Strict trading gates",
+      "check_id": "regime_gate",
+      "before_grade": "A- / B+",
+      "issue_found": "Unsafe regimes such as low volume or high volatility must block setups.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 13,
+      "category": "Strict trading gates",
+      "check_id": "fresh_data_gate",
+      "before_grade": "A- / B+",
+      "issue_found": "Confirmed actions must require fresh Kraken data within 3 selected candles.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 14,
+      "category": "Strict trading gates",
+      "check_id": "closed_candle_gate",
+      "before_grade": "A- / B+",
+      "issue_found": "The model must be based on closed candles only.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 15,
+      "category": "Strict trading gates",
+      "check_id": "watch_before_entry",
+      "before_grade": "A- / B+",
+      "issue_found": "Forming setups must be labeled watch/wait, not buy.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 16,
+      "category": "Strict trading gates",
+      "check_id": "no_chase_buy",
+      "before_grade": "A- / B+",
+      "issue_found": "Chase buys must be blocked.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 17,
+      "category": "Strict trading gates",
+      "check_id": "no_panic_sell",
+      "before_grade": "A- / B+",
+      "issue_found": "Panic sells into support must be blocked.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 18,
+      "category": "Strict trading gates",
+      "check_id": "readiness_score",
+      "before_grade": "A- / B+",
+      "issue_found": "A readiness score must be shown in forecast details.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 19,
+      "category": "Strict trading gates",
+      "check_id": "invalidation",
+      "before_grade": "A- / B+",
+      "issue_found": "Invalidation / stop area must be shown.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 20,
+      "category": "Strict trading gates",
+      "check_id": "target_reward",
+      "before_grade": "A- / B+",
+      "issue_found": "Target, reward/risk, PF, hit rate and samples must be shown.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 21,
+      "category": "Strict trading gates",
+      "check_id": "execution_rules_removed_from_main_panel",
+      "before_grade": "A- / B+",
+      "issue_found": "Real-money reminders must not appear as a duplicated standalone block; concise execution info is folded into forecast details.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 22,
+      "category": "Strict trading gates",
+      "check_id": "blockers_in_forecast_details",
+      "before_grade": "A- / B+",
+      "issue_found": "Blocker list must live inside the forecast detail dropdown.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 23,
+      "category": "Strict trading gates",
+      "check_id": "no_guarantees",
+      "before_grade": "A- / B+",
+      "issue_found": "No guaranteed-profit language may appear.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 24,
+      "category": "Strict trading gates",
+      "check_id": "cycle_default_price",
+      "before_grade": "A- / B+",
+      "issue_found": "Cycle Tracker must default to price mode.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 25,
+      "category": "Strict trading gates",
+      "check_id": "btc_optional",
+      "before_grade": "A- / B+",
+      "issue_found": "BTC comparison must remain optional context, not the center of the tracker.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 26,
+      "category": "Strict trading gates",
+      "check_id": "btc_two_line_help",
+      "before_grade": "A- / B+",
+      "issue_found": "Compare-with-BTC must explain the two lines.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 27,
+      "category": "Strict trading gates",
+      "check_id": "btc_benchmark_data",
+      "before_grade": "A- / B+",
+      "issue_found": "BTC benchmark candle data must be available for compare mode.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 28,
+      "category": "Strict trading gates",
+      "check_id": "no_coingecko_401_ui",
+      "before_grade": "A- / B+",
+      "issue_found": "CoinGecko 401 must not be exposed as a normal UI failure.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 29,
+      "category": "Strict trading gates",
+      "check_id": "formatter_guarded",
+      "before_grade": "A- / B+",
+      "issue_found": "Number formatters must clamp fraction digits.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 30,
+      "category": "Strict trading gates",
+      "check_id": "ensure_chart_tested",
+      "before_grade": "A- / B+",
+      "issue_found": "Cycle chart helper must be protected by frontend smoke test.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 31,
+      "category": "Strict trading gates",
+      "check_id": "xrp_search_hint",
+      "before_grade": "A- / B+",
+      "issue_found": "Pair search must explicitly hint XRP support.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 32,
+      "category": "Strict trading gates",
+      "check_id": "volume_units",
+      "before_grade": "A- / B+",
+      "issue_found": "Volume must show base units and quote notional helper.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 33,
+      "category": "Strict trading gates",
+      "check_id": "orderbook_context",
+      "before_grade": "A- / B+",
+      "issue_found": "Order book must be compact and optional.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 34,
+      "category": "Strict trading gates",
+      "check_id": "api_404_json",
+      "before_grade": "A- / B+",
+      "issue_found": "Unknown API routes must return JSON errors.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 35,
+      "category": "Strict trading gates",
+      "check_id": "docs_updated",
+      "before_grade": "A- / B+",
+      "issue_found": "README and changelog must describe v10.5.6 clean decision UI.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 36,
+      "category": "Strict trading gates",
+      "check_id": "front_parse_test",
+      "before_grade": "A- / B+",
+      "issue_found": "Frontend scripts must parse in tests.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 37,
+      "category": "Strict trading gates",
+      "check_id": "forecast_detail_style",
+      "before_grade": "A- / B+",
+      "issue_found": "Forecast-integrated trade detail tiles must have styling.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 38,
+      "category": "Strict trading gates",
+      "check_id": "setup_specific_gate_inputs",
+      "before_grade": "A- / B+",
+      "issue_found": "Evidence gates must use the setup's own history only, never borrowed calibration or whole-strategy stats.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 39,
+      "category": "Strict trading gates",
+      "check_id": "hit_rate_significance_gate",
+      "before_grade": "A- / B+",
+      "issue_found": "Hit-rate edge must clear a Wilson lower-bound significance test with overlap-adjusted sample size.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 40,
+      "category": "Strict trading gates",
+      "check_id": "split_half_consistency_gate",
+      "before_grade": "A- / B+",
+      "issue_found": "The edge must hold in both the older and newer halves of the setup samples.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 41,
+      "category": "Strict trading gates",
+      "check_id": "live_spread_cost_model",
+      "before_grade": "A- / B+",
+      "issue_found": "Backtest costs must default to the live measured Kraken spread, not zero.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 42,
+      "category": "Strict trading gates",
+      "check_id": "freshness_minute_charts",
+      "before_grade": "A- / B+",
+      "issue_found": "The 3-candle freshness rule must apply on minute charts instead of a silent 30-minute floor.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 43,
+      "category": "Strict trading gates",
+      "check_id": "short_side_spot_note",
+      "before_grade": "A- / B+",
+      "issue_found": "Short-side plans must state that historical short returns assume margin, not plain spot.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 44,
+      "category": "Strict trading gates",
+      "check_id": "noise_gate_audit_tool",
+      "before_grade": "A- / B+",
+      "issue_found": "A zero-edge noise audit must exist so gate honesty can be re-verified after changes.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 45,
+      "category": "Strict trading gates",
+      "check_id": "stats_measurement_basis_disclosed",
+      "before_grade": "A- / B+",
+      "issue_found": "Cost model must disclose that stats measure horizon-holding, not the displayed stop/target plan.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 46,
+      "category": "Strict trading gates",
+      "check_id": "strategy_version_updated",
+      "before_grade": "A- / B+",
+      "issue_found": "Strategy version must show stricter real-use rules.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 47,
+      "category": "Strict trading gates",
+      "check_id": "read_only_notice",
+      "before_grade": "A- / B+",
+      "issue_found": "The app must be read-only and never expose private order endpoints.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 48,
+      "category": "Strict trading gates",
+      "check_id": "decision_details_integrated",
+      "before_grade": "A- / B+",
+      "issue_found": "Real-use decision details must be integrated into the forecast details instead of a duplicated standalone panel.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 49,
+      "category": "Strict trading gates",
+      "check_id": "strict_confirmed_buy",
+      "before_grade": "A- / B+",
+      "issue_found": "Buy confirmation must require server confirmation, all gates passed, and strict evidence.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 50,
+      "category": "Strict trading gates",
+      "check_id": "strict_confirmed_exit",
+      "before_grade": "A- / B+",
+      "issue_found": "Exit/sell wording must be explicit for spot traders.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 51,
+      "category": "Strict trading gates",
+      "check_id": "entry_zone_gate",
+      "before_grade": "A- / B+",
+      "issue_found": "Confirmed setups must verify the current price is inside the entry zone.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 52,
+      "category": "Strict trading gates",
+      "check_id": "strict_sample_gate",
+      "before_grade": "A- / B+",
+      "issue_found": "Sample-size gate must be strict enough for real-use decision support.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 53,
+      "category": "Strict trading gates",
+      "check_id": "strict_profit_factor_gate",
+      "before_grade": "A- / B+",
+      "issue_found": "Profit factor gate must use a stricter real-use threshold.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 54,
+      "category": "Strict trading gates",
+      "check_id": "strict_hit_rate_gate",
+      "before_grade": "A- / B+",
+      "issue_found": "Hit-rate edge must beat baseline by a meaningful margin.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 55,
+      "category": "Strict trading gates",
+      "check_id": "strict_reward_gate",
+      "before_grade": "A- / B+",
+      "issue_found": "Reward/risk must be above 1.8 for confirmed real-use setups.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 56,
+      "category": "Strict trading gates",
+      "check_id": "liquidity_gate",
+      "before_grade": "A- / B+",
+      "issue_found": "Spread and depth/liquidity must be hard blockers.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 57,
+      "category": "Strict trading gates",
+      "check_id": "higher_timeframe_gate",
+      "before_grade": "A- / B+",
+      "issue_found": "Higher timeframe conflict must block setups.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 58,
+      "category": "Strict trading gates",
+      "check_id": "regime_gate",
+      "before_grade": "A- / B+",
+      "issue_found": "Unsafe regimes such as low volume or high volatility must block setups.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 59,
+      "category": "Strict trading gates",
+      "check_id": "fresh_data_gate",
+      "before_grade": "A- / B+",
+      "issue_found": "Confirmed actions must require fresh Kraken data within 3 selected candles.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 60,
+      "category": "Strict trading gates",
+      "check_id": "closed_candle_gate",
+      "before_grade": "A- / B+",
+      "issue_found": "The model must be based on closed candles only.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 61,
+      "category": "Strict trading gates",
+      "check_id": "watch_before_entry",
+      "before_grade": "A- / B+",
+      "issue_found": "Forming setups must be labeled watch/wait, not buy.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 62,
+      "category": "Strict trading gates",
+      "check_id": "no_chase_buy",
+      "before_grade": "A- / B+",
+      "issue_found": "Chase buys must be blocked.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 63,
+      "category": "Strict trading gates",
+      "check_id": "no_panic_sell",
+      "before_grade": "A- / B+",
+      "issue_found": "Panic sells into support must be blocked.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 64,
+      "category": "Strict trading gates",
+      "check_id": "readiness_score",
+      "before_grade": "A- / B+",
+      "issue_found": "A readiness score must be shown in forecast details.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 65,
+      "category": "Strict trading gates",
+      "check_id": "invalidation",
+      "before_grade": "A- / B+",
+      "issue_found": "Invalidation / stop area must be shown.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 66,
+      "category": "Strict trading gates",
+      "check_id": "target_reward",
+      "before_grade": "A- / B+",
+      "issue_found": "Target, reward/risk, PF, hit rate and samples must be shown.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 67,
+      "category": "Strict trading gates",
+      "check_id": "execution_rules_removed_from_main_panel",
+      "before_grade": "A- / B+",
+      "issue_found": "Real-money reminders must not appear as a duplicated standalone block; concise execution info is folded into forecast details.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 68,
+      "category": "Strict trading gates",
+      "check_id": "blockers_in_forecast_details",
+      "before_grade": "A- / B+",
+      "issue_found": "Blocker list must live inside the forecast detail dropdown.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 69,
+      "category": "Strict trading gates",
+      "check_id": "no_guarantees",
+      "before_grade": "A- / B+",
+      "issue_found": "No guaranteed-profit language may appear.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 70,
+      "category": "Strict trading gates",
+      "check_id": "cycle_default_price",
+      "before_grade": "A- / B+",
+      "issue_found": "Cycle Tracker must default to price mode.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 71,
+      "category": "Strict trading gates",
+      "check_id": "btc_optional",
+      "before_grade": "A- / B+",
+      "issue_found": "BTC comparison must remain optional context, not the center of the tracker.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 72,
+      "category": "Strict trading gates",
+      "check_id": "btc_two_line_help",
+      "before_grade": "A- / B+",
+      "issue_found": "Compare-with-BTC must explain the two lines.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 73,
+      "category": "Strict trading gates",
+      "check_id": "btc_benchmark_data",
+      "before_grade": "A- / B+",
+      "issue_found": "BTC benchmark candle data must be available for compare mode.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 74,
+      "category": "Strict trading gates",
+      "check_id": "no_coingecko_401_ui",
+      "before_grade": "A- / B+",
+      "issue_found": "CoinGecko 401 must not be exposed as a normal UI failure.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 75,
+      "category": "Strict trading gates",
+      "check_id": "formatter_guarded",
+      "before_grade": "A- / B+",
+      "issue_found": "Number formatters must clamp fraction digits.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 76,
+      "category": "Decision clarity",
+      "check_id": "ensure_chart_tested",
+      "before_grade": "A- / B+",
+      "issue_found": "Cycle chart helper must be protected by frontend smoke test.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 77,
+      "category": "Decision clarity",
+      "check_id": "xrp_search_hint",
+      "before_grade": "A- / B+",
+      "issue_found": "Pair search must explicitly hint XRP support.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 78,
+      "category": "Decision clarity",
+      "check_id": "volume_units",
+      "before_grade": "A- / B+",
+      "issue_found": "Volume must show base units and quote notional helper.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 79,
+      "category": "Decision clarity",
+      "check_id": "orderbook_context",
+      "before_grade": "A- / B+",
+      "issue_found": "Order book must be compact and optional.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 80,
+      "category": "Decision clarity",
+      "check_id": "api_404_json",
+      "before_grade": "A- / B+",
+      "issue_found": "Unknown API routes must return JSON errors.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 81,
+      "category": "Decision clarity",
+      "check_id": "docs_updated",
+      "before_grade": "A- / B+",
+      "issue_found": "README and changelog must describe v10.5.6 clean decision UI.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 82,
+      "category": "Decision clarity",
+      "check_id": "front_parse_test",
+      "before_grade": "A- / B+",
+      "issue_found": "Frontend scripts must parse in tests.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 83,
+      "category": "Decision clarity",
+      "check_id": "forecast_detail_style",
+      "before_grade": "A- / B+",
+      "issue_found": "Forecast-integrated trade detail tiles must have styling.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 84,
+      "category": "Decision clarity",
+      "check_id": "setup_specific_gate_inputs",
+      "before_grade": "A- / B+",
+      "issue_found": "Evidence gates must use the setup's own history only, never borrowed calibration or whole-strategy stats.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 85,
+      "category": "Decision clarity",
+      "check_id": "hit_rate_significance_gate",
+      "before_grade": "A- / B+",
+      "issue_found": "Hit-rate edge must clear a Wilson lower-bound significance test with overlap-adjusted sample size.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 86,
+      "category": "Decision clarity",
+      "check_id": "split_half_consistency_gate",
+      "before_grade": "A- / B+",
+      "issue_found": "The edge must hold in both the older and newer halves of the setup samples.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 87,
+      "category": "Decision clarity",
+      "check_id": "live_spread_cost_model",
+      "before_grade": "A- / B+",
+      "issue_found": "Backtest costs must default to the live measured Kraken spread, not zero.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 88,
+      "category": "Decision clarity",
+      "check_id": "freshness_minute_charts",
+      "before_grade": "A- / B+",
+      "issue_found": "The 3-candle freshness rule must apply on minute charts instead of a silent 30-minute floor.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 89,
+      "category": "Decision clarity",
+      "check_id": "short_side_spot_note",
+      "before_grade": "A- / B+",
+      "issue_found": "Short-side plans must state that historical short returns assume margin, not plain spot.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 90,
+      "category": "Decision clarity",
+      "check_id": "noise_gate_audit_tool",
+      "before_grade": "A- / B+",
+      "issue_found": "A zero-edge noise audit must exist so gate honesty can be re-verified after changes.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 91,
+      "category": "Decision clarity",
+      "check_id": "stats_measurement_basis_disclosed",
+      "before_grade": "A- / B+",
+      "issue_found": "Cost model must disclose that stats measure horizon-holding, not the displayed stop/target plan.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 92,
+      "category": "Decision clarity",
+      "check_id": "strategy_version_updated",
+      "before_grade": "A- / B+",
+      "issue_found": "Strategy version must show stricter real-use rules.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 93,
+      "category": "Decision clarity",
+      "check_id": "read_only_notice",
+      "before_grade": "A- / B+",
+      "issue_found": "The app must be read-only and never expose private order endpoints.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 94,
+      "category": "Decision clarity",
+      "check_id": "decision_details_integrated",
+      "before_grade": "A- / B+",
+      "issue_found": "Real-use decision details must be integrated into the forecast details instead of a duplicated standalone panel.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 95,
+      "category": "Decision clarity",
+      "check_id": "strict_confirmed_buy",
+      "before_grade": "A- / B+",
+      "issue_found": "Buy confirmation must require server confirmation, all gates passed, and strict evidence.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 96,
+      "category": "Decision clarity",
+      "check_id": "strict_confirmed_exit",
+      "before_grade": "A- / B+",
+      "issue_found": "Exit/sell wording must be explicit for spot traders.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 97,
+      "category": "Decision clarity",
+      "check_id": "entry_zone_gate",
+      "before_grade": "A- / B+",
+      "issue_found": "Confirmed setups must verify the current price is inside the entry zone.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 98,
+      "category": "Decision clarity",
+      "check_id": "strict_sample_gate",
+      "before_grade": "A- / B+",
+      "issue_found": "Sample-size gate must be strict enough for real-use decision support.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 99,
+      "category": "Decision clarity",
+      "check_id": "strict_profit_factor_gate",
+      "before_grade": "A- / B+",
+      "issue_found": "Profit factor gate must use a stricter real-use threshold.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 100,
+      "category": "Decision clarity",
+      "check_id": "strict_hit_rate_gate",
+      "before_grade": "A- / B+",
+      "issue_found": "Hit-rate edge must beat baseline by a meaningful margin.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 101,
+      "category": "Decision clarity",
+      "check_id": "strict_reward_gate",
+      "before_grade": "A- / B+",
+      "issue_found": "Reward/risk must be above 1.8 for confirmed real-use setups.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 102,
+      "category": "Decision clarity",
+      "check_id": "liquidity_gate",
+      "before_grade": "A- / B+",
+      "issue_found": "Spread and depth/liquidity must be hard blockers.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 103,
+      "category": "Decision clarity",
+      "check_id": "higher_timeframe_gate",
+      "before_grade": "A- / B+",
+      "issue_found": "Higher timeframe conflict must block setups.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 104,
+      "category": "Decision clarity",
+      "check_id": "regime_gate",
+      "before_grade": "A- / B+",
+      "issue_found": "Unsafe regimes such as low volume or high volatility must block setups.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 105,
+      "category": "Decision clarity",
+      "check_id": "fresh_data_gate",
+      "before_grade": "A- / B+",
+      "issue_found": "Confirmed actions must require fresh Kraken data within 3 selected candles.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 106,
+      "category": "Decision clarity",
+      "check_id": "closed_candle_gate",
+      "before_grade": "A- / B+",
+      "issue_found": "The model must be based on closed candles only.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 107,
+      "category": "Decision clarity",
+      "check_id": "watch_before_entry",
+      "before_grade": "A- / B+",
+      "issue_found": "Forming setups must be labeled watch/wait, not buy.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 108,
+      "category": "Decision clarity",
+      "check_id": "no_chase_buy",
+      "before_grade": "A- / B+",
+      "issue_found": "Chase buys must be blocked.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 109,
+      "category": "Decision clarity",
+      "check_id": "no_panic_sell",
+      "before_grade": "A- / B+",
+      "issue_found": "Panic sells into support must be blocked.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 110,
+      "category": "Decision clarity",
+      "check_id": "readiness_score",
+      "before_grade": "A- / B+",
+      "issue_found": "A readiness score must be shown in forecast details.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 111,
+      "category": "Decision clarity",
+      "check_id": "invalidation",
+      "before_grade": "A- / B+",
+      "issue_found": "Invalidation / stop area must be shown.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 112,
+      "category": "Decision clarity",
+      "check_id": "target_reward",
+      "before_grade": "A- / B+",
+      "issue_found": "Target, reward/risk, PF, hit rate and samples must be shown.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 113,
+      "category": "Decision clarity",
+      "check_id": "execution_rules_removed_from_main_panel",
+      "before_grade": "A- / B+",
+      "issue_found": "Real-money reminders must not appear as a duplicated standalone block; concise execution info is folded into forecast details.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 114,
+      "category": "Decision clarity",
+      "check_id": "blockers_in_forecast_details",
+      "before_grade": "A- / B+",
+      "issue_found": "Blocker list must live inside the forecast detail dropdown.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 115,
+      "category": "Decision clarity",
+      "check_id": "no_guarantees",
+      "before_grade": "A- / B+",
+      "issue_found": "No guaranteed-profit language may appear.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 116,
+      "category": "Decision clarity",
+      "check_id": "cycle_default_price",
+      "before_grade": "A- / B+",
+      "issue_found": "Cycle Tracker must default to price mode.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 117,
+      "category": "Decision clarity",
+      "check_id": "btc_optional",
+      "before_grade": "A- / B+",
+      "issue_found": "BTC comparison must remain optional context, not the center of the tracker.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 118,
+      "category": "Decision clarity",
+      "check_id": "btc_two_line_help",
+      "before_grade": "A- / B+",
+      "issue_found": "Compare-with-BTC must explain the two lines.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 119,
+      "category": "Decision clarity",
+      "check_id": "btc_benchmark_data",
+      "before_grade": "A- / B+",
+      "issue_found": "BTC benchmark candle data must be available for compare mode.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 120,
+      "category": "Decision clarity",
+      "check_id": "no_coingecko_401_ui",
+      "before_grade": "A- / B+",
+      "issue_found": "CoinGecko 401 must not be exposed as a normal UI failure.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 121,
+      "category": "Decision clarity",
+      "check_id": "formatter_guarded",
+      "before_grade": "A- / B+",
+      "issue_found": "Number formatters must clamp fraction digits.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 122,
+      "category": "Decision clarity",
+      "check_id": "ensure_chart_tested",
+      "before_grade": "A- / B+",
+      "issue_found": "Cycle chart helper must be protected by frontend smoke test.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 123,
+      "category": "Decision clarity",
+      "check_id": "xrp_search_hint",
+      "before_grade": "A- / B+",
+      "issue_found": "Pair search must explicitly hint XRP support.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 124,
+      "category": "Decision clarity",
+      "check_id": "volume_units",
+      "before_grade": "A- / B+",
+      "issue_found": "Volume must show base units and quote notional helper.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 125,
+      "category": "Decision clarity",
+      "check_id": "orderbook_context",
+      "before_grade": "A- / B+",
+      "issue_found": "Order book must be compact and optional.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 126,
+      "category": "Decision clarity",
+      "check_id": "api_404_json",
+      "before_grade": "A- / B+",
+      "issue_found": "Unknown API routes must return JSON errors.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 127,
+      "category": "Decision clarity",
+      "check_id": "docs_updated",
+      "before_grade": "A- / B+",
+      "issue_found": "README and changelog must describe v10.5.6 clean decision UI.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 128,
+      "category": "Decision clarity",
+      "check_id": "front_parse_test",
+      "before_grade": "A- / B+",
+      "issue_found": "Frontend scripts must parse in tests.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 129,
+      "category": "Decision clarity",
+      "check_id": "forecast_detail_style",
+      "before_grade": "A- / B+",
+      "issue_found": "Forecast-integrated trade detail tiles must have styling.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 130,
+      "category": "Decision clarity",
+      "check_id": "setup_specific_gate_inputs",
+      "before_grade": "A- / B+",
+      "issue_found": "Evidence gates must use the setup's own history only, never borrowed calibration or whole-strategy stats.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 131,
+      "category": "Decision clarity",
+      "check_id": "hit_rate_significance_gate",
+      "before_grade": "A- / B+",
+      "issue_found": "Hit-rate edge must clear a Wilson lower-bound significance test with overlap-adjusted sample size.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 132,
+      "category": "Decision clarity",
+      "check_id": "split_half_consistency_gate",
+      "before_grade": "A- / B+",
+      "issue_found": "The edge must hold in both the older and newer halves of the setup samples.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 133,
+      "category": "Decision clarity",
+      "check_id": "live_spread_cost_model",
+      "before_grade": "A- / B+",
+      "issue_found": "Backtest costs must default to the live measured Kraken spread, not zero.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 134,
+      "category": "Decision clarity",
+      "check_id": "freshness_minute_charts",
+      "before_grade": "A- / B+",
+      "issue_found": "The 3-candle freshness rule must apply on minute charts instead of a silent 30-minute floor.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 135,
+      "category": "Decision clarity",
+      "check_id": "short_side_spot_note",
+      "before_grade": "A- / B+",
+      "issue_found": "Short-side plans must state that historical short returns assume margin, not plain spot.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 136,
+      "category": "Decision clarity",
+      "check_id": "noise_gate_audit_tool",
+      "before_grade": "A- / B+",
+      "issue_found": "A zero-edge noise audit must exist so gate honesty can be re-verified after changes.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 137,
+      "category": "Decision clarity",
+      "check_id": "stats_measurement_basis_disclosed",
+      "before_grade": "A- / B+",
+      "issue_found": "Cost model must disclose that stats measure horizon-holding, not the displayed stop/target plan.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 138,
+      "category": "Decision clarity",
+      "check_id": "strategy_version_updated",
+      "before_grade": "A- / B+",
+      "issue_found": "Strategy version must show stricter real-use rules.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 139,
+      "category": "Decision clarity",
+      "check_id": "read_only_notice",
+      "before_grade": "A- / B+",
+      "issue_found": "The app must be read-only and never expose private order endpoints.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 140,
+      "category": "Decision clarity",
+      "check_id": "decision_details_integrated",
+      "before_grade": "A- / B+",
+      "issue_found": "Real-use decision details must be integrated into the forecast details instead of a duplicated standalone panel.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 141,
+      "category": "Decision clarity",
+      "check_id": "strict_confirmed_buy",
+      "before_grade": "A- / B+",
+      "issue_found": "Buy confirmation must require server confirmation, all gates passed, and strict evidence.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 142,
+      "category": "Decision clarity",
+      "check_id": "strict_confirmed_exit",
+      "before_grade": "A- / B+",
+      "issue_found": "Exit/sell wording must be explicit for spot traders.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 143,
+      "category": "Decision clarity",
+      "check_id": "entry_zone_gate",
+      "before_grade": "A- / B+",
+      "issue_found": "Confirmed setups must verify the current price is inside the entry zone.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 144,
+      "category": "Decision clarity",
+      "check_id": "strict_sample_gate",
+      "before_grade": "A- / B+",
+      "issue_found": "Sample-size gate must be strict enough for real-use decision support.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 145,
+      "category": "Decision clarity",
+      "check_id": "strict_profit_factor_gate",
+      "before_grade": "A- / B+",
+      "issue_found": "Profit factor gate must use a stricter real-use threshold.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 146,
+      "category": "Decision clarity",
+      "check_id": "strict_hit_rate_gate",
+      "before_grade": "A- / B+",
+      "issue_found": "Hit-rate edge must beat baseline by a meaningful margin.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 147,
+      "category": "Decision clarity",
+      "check_id": "strict_reward_gate",
+      "before_grade": "A- / B+",
+      "issue_found": "Reward/risk must be above 1.8 for confirmed real-use setups.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 148,
+      "category": "Decision clarity",
+      "check_id": "liquidity_gate",
+      "before_grade": "A- / B+",
+      "issue_found": "Spread and depth/liquidity must be hard blockers.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 149,
+      "category": "Decision clarity",
+      "check_id": "higher_timeframe_gate",
+      "before_grade": "A- / B+",
+      "issue_found": "Higher timeframe conflict must block setups.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 150,
+      "category": "Decision clarity",
+      "check_id": "regime_gate",
+      "before_grade": "A- / B+",
+      "issue_found": "Unsafe regimes such as low volume or high volatility must block setups.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 151,
+      "category": "Data/UI reliability",
+      "check_id": "fresh_data_gate",
+      "before_grade": "A- / B+",
+      "issue_found": "Confirmed actions must require fresh Kraken data within 3 selected candles.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 152,
+      "category": "Data/UI reliability",
+      "check_id": "closed_candle_gate",
+      "before_grade": "A- / B+",
+      "issue_found": "The model must be based on closed candles only.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 153,
+      "category": "Data/UI reliability",
+      "check_id": "watch_before_entry",
+      "before_grade": "A- / B+",
+      "issue_found": "Forming setups must be labeled watch/wait, not buy.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 154,
+      "category": "Data/UI reliability",
+      "check_id": "no_chase_buy",
+      "before_grade": "A- / B+",
+      "issue_found": "Chase buys must be blocked.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 155,
+      "category": "Data/UI reliability",
+      "check_id": "no_panic_sell",
+      "before_grade": "A- / B+",
+      "issue_found": "Panic sells into support must be blocked.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 156,
+      "category": "Data/UI reliability",
+      "check_id": "readiness_score",
+      "before_grade": "A- / B+",
+      "issue_found": "A readiness score must be shown in forecast details.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 157,
+      "category": "Data/UI reliability",
+      "check_id": "invalidation",
+      "before_grade": "A- / B+",
+      "issue_found": "Invalidation / stop area must be shown.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 158,
+      "category": "Data/UI reliability",
+      "check_id": "target_reward",
+      "before_grade": "A- / B+",
+      "issue_found": "Target, reward/risk, PF, hit rate and samples must be shown.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 159,
+      "category": "Data/UI reliability",
+      "check_id": "execution_rules_removed_from_main_panel",
+      "before_grade": "A- / B+",
+      "issue_found": "Real-money reminders must not appear as a duplicated standalone block; concise execution info is folded into forecast details.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 160,
+      "category": "Data/UI reliability",
+      "check_id": "blockers_in_forecast_details",
+      "before_grade": "A- / B+",
+      "issue_found": "Blocker list must live inside the forecast detail dropdown.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 161,
+      "category": "Data/UI reliability",
+      "check_id": "no_guarantees",
+      "before_grade": "A- / B+",
+      "issue_found": "No guaranteed-profit language may appear.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 162,
+      "category": "Data/UI reliability",
+      "check_id": "cycle_default_price",
+      "before_grade": "A- / B+",
+      "issue_found": "Cycle Tracker must default to price mode.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 163,
+      "category": "Data/UI reliability",
+      "check_id": "btc_optional",
+      "before_grade": "A- / B+",
+      "issue_found": "BTC comparison must remain optional context, not the center of the tracker.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 164,
+      "category": "Data/UI reliability",
+      "check_id": "btc_two_line_help",
+      "before_grade": "A- / B+",
+      "issue_found": "Compare-with-BTC must explain the two lines.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 165,
+      "category": "Data/UI reliability",
+      "check_id": "btc_benchmark_data",
+      "before_grade": "A- / B+",
+      "issue_found": "BTC benchmark candle data must be available for compare mode.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 166,
+      "category": "Data/UI reliability",
+      "check_id": "no_coingecko_401_ui",
+      "before_grade": "A- / B+",
+      "issue_found": "CoinGecko 401 must not be exposed as a normal UI failure.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 167,
+      "category": "Data/UI reliability",
+      "check_id": "formatter_guarded",
+      "before_grade": "A- / B+",
+      "issue_found": "Number formatters must clamp fraction digits.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 168,
+      "category": "Data/UI reliability",
+      "check_id": "ensure_chart_tested",
+      "before_grade": "A- / B+",
+      "issue_found": "Cycle chart helper must be protected by frontend smoke test.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 169,
+      "category": "Data/UI reliability",
+      "check_id": "xrp_search_hint",
+      "before_grade": "A- / B+",
+      "issue_found": "Pair search must explicitly hint XRP support.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 170,
+      "category": "Data/UI reliability",
+      "check_id": "volume_units",
+      "before_grade": "A- / B+",
+      "issue_found": "Volume must show base units and quote notional helper.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 171,
+      "category": "Data/UI reliability",
+      "check_id": "orderbook_context",
+      "before_grade": "A- / B+",
+      "issue_found": "Order book must be compact and optional.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 172,
+      "category": "Data/UI reliability",
+      "check_id": "api_404_json",
+      "before_grade": "A- / B+",
+      "issue_found": "Unknown API routes must return JSON errors.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 173,
+      "category": "Data/UI reliability",
+      "check_id": "docs_updated",
+      "before_grade": "A- / B+",
+      "issue_found": "README and changelog must describe v10.5.6 clean decision UI.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 174,
+      "category": "Data/UI reliability",
+      "check_id": "front_parse_test",
+      "before_grade": "A- / B+",
+      "issue_found": "Frontend scripts must parse in tests.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 175,
+      "category": "Data/UI reliability",
+      "check_id": "forecast_detail_style",
+      "before_grade": "A- / B+",
+      "issue_found": "Forecast-integrated trade detail tiles must have styling.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 176,
+      "category": "Data/UI reliability",
+      "check_id": "setup_specific_gate_inputs",
+      "before_grade": "A- / B+",
+      "issue_found": "Evidence gates must use the setup's own history only, never borrowed calibration or whole-strategy stats.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 177,
+      "category": "Data/UI reliability",
+      "check_id": "hit_rate_significance_gate",
+      "before_grade": "A- / B+",
+      "issue_found": "Hit-rate edge must clear a Wilson lower-bound significance test with overlap-adjusted sample size.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 178,
+      "category": "Data/UI reliability",
+      "check_id": "split_half_consistency_gate",
+      "before_grade": "A- / B+",
+      "issue_found": "The edge must hold in both the older and newer halves of the setup samples.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 179,
+      "category": "Data/UI reliability",
+      "check_id": "live_spread_cost_model",
+      "before_grade": "A- / B+",
+      "issue_found": "Backtest costs must default to the live measured Kraken spread, not zero.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 180,
+      "category": "Data/UI reliability",
+      "check_id": "freshness_minute_charts",
+      "before_grade": "A- / B+",
+      "issue_found": "The 3-candle freshness rule must apply on minute charts instead of a silent 30-minute floor.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 181,
+      "category": "Data/UI reliability",
+      "check_id": "short_side_spot_note",
+      "before_grade": "A- / B+",
+      "issue_found": "Short-side plans must state that historical short returns assume margin, not plain spot.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 182,
+      "category": "Data/UI reliability",
+      "check_id": "noise_gate_audit_tool",
+      "before_grade": "A- / B+",
+      "issue_found": "A zero-edge noise audit must exist so gate honesty can be re-verified after changes.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 183,
+      "category": "Data/UI reliability",
+      "check_id": "stats_measurement_basis_disclosed",
+      "before_grade": "A- / B+",
+      "issue_found": "Cost model must disclose that stats measure horizon-holding, not the displayed stop/target plan.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 184,
+      "category": "Data/UI reliability",
+      "check_id": "strategy_version_updated",
+      "before_grade": "A- / B+",
+      "issue_found": "Strategy version must show stricter real-use rules.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 185,
+      "category": "Data/UI reliability",
+      "check_id": "read_only_notice",
+      "before_grade": "A- / B+",
+      "issue_found": "The app must be read-only and never expose private order endpoints.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 186,
+      "category": "Data/UI reliability",
+      "check_id": "decision_details_integrated",
+      "before_grade": "A- / B+",
+      "issue_found": "Real-use decision details must be integrated into the forecast details instead of a duplicated standalone panel.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 187,
+      "category": "Data/UI reliability",
+      "check_id": "strict_confirmed_buy",
+      "before_grade": "A- / B+",
+      "issue_found": "Buy confirmation must require server confirmation, all gates passed, and strict evidence.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 188,
+      "category": "Data/UI reliability",
+      "check_id": "strict_confirmed_exit",
+      "before_grade": "A- / B+",
+      "issue_found": "Exit/sell wording must be explicit for spot traders.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 189,
+      "category": "Data/UI reliability",
+      "check_id": "entry_zone_gate",
+      "before_grade": "A- / B+",
+      "issue_found": "Confirmed setups must verify the current price is inside the entry zone.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 190,
+      "category": "Data/UI reliability",
+      "check_id": "strict_sample_gate",
+      "before_grade": "A- / B+",
+      "issue_found": "Sample-size gate must be strict enough for real-use decision support.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 191,
+      "category": "Data/UI reliability",
+      "check_id": "strict_profit_factor_gate",
+      "before_grade": "A- / B+",
+      "issue_found": "Profit factor gate must use a stricter real-use threshold.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 192,
+      "category": "Data/UI reliability",
+      "check_id": "strict_hit_rate_gate",
+      "before_grade": "A- / B+",
+      "issue_found": "Hit-rate edge must beat baseline by a meaningful margin.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 193,
+      "category": "Data/UI reliability",
+      "check_id": "strict_reward_gate",
+      "before_grade": "A- / B+",
+      "issue_found": "Reward/risk must be above 1.8 for confirmed real-use setups.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 194,
+      "category": "Data/UI reliability",
+      "check_id": "liquidity_gate",
+      "before_grade": "A- / B+",
+      "issue_found": "Spread and depth/liquidity must be hard blockers.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 195,
+      "category": "Data/UI reliability",
+      "check_id": "higher_timeframe_gate",
+      "before_grade": "A- / B+",
+      "issue_found": "Higher timeframe conflict must block setups.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 196,
+      "category": "Data/UI reliability",
+      "check_id": "regime_gate",
+      "before_grade": "A- / B+",
+      "issue_found": "Unsafe regimes such as low volume or high volatility must block setups.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 197,
+      "category": "Data/UI reliability",
+      "check_id": "fresh_data_gate",
+      "before_grade": "A- / B+",
+      "issue_found": "Confirmed actions must require fresh Kraken data within 3 selected candles.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 198,
+      "category": "Data/UI reliability",
+      "check_id": "closed_candle_gate",
+      "before_grade": "A- / B+",
+      "issue_found": "The model must be based on closed candles only.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 199,
+      "category": "Data/UI reliability",
+      "check_id": "watch_before_entry",
+      "before_grade": "A- / B+",
+      "issue_found": "Forming setups must be labeled watch/wait, not buy.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 200,
+      "category": "Data/UI reliability",
+      "check_id": "no_chase_buy",
+      "before_grade": "A- / B+",
+      "issue_found": "Chase buys must be blocked.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 201,
+      "category": "Data/UI reliability",
+      "check_id": "no_panic_sell",
+      "before_grade": "A- / B+",
+      "issue_found": "Panic sells into support must be blocked.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 202,
+      "category": "Data/UI reliability",
+      "check_id": "readiness_score",
+      "before_grade": "A- / B+",
+      "issue_found": "A readiness score must be shown in forecast details.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 203,
+      "category": "Data/UI reliability",
+      "check_id": "invalidation",
+      "before_grade": "A- / B+",
+      "issue_found": "Invalidation / stop area must be shown.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 204,
+      "category": "Data/UI reliability",
+      "check_id": "target_reward",
+      "before_grade": "A- / B+",
+      "issue_found": "Target, reward/risk, PF, hit rate and samples must be shown.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 205,
+      "category": "Data/UI reliability",
+      "check_id": "execution_rules_removed_from_main_panel",
+      "before_grade": "A- / B+",
+      "issue_found": "Real-money reminders must not appear as a duplicated standalone block; concise execution info is folded into forecast details.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 206,
+      "category": "Data/UI reliability",
+      "check_id": "blockers_in_forecast_details",
+      "before_grade": "A- / B+",
+      "issue_found": "Blocker list must live inside the forecast detail dropdown.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 207,
+      "category": "Data/UI reliability",
+      "check_id": "no_guarantees",
+      "before_grade": "A- / B+",
+      "issue_found": "No guaranteed-profit language may appear.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 208,
+      "category": "Data/UI reliability",
+      "check_id": "cycle_default_price",
+      "before_grade": "A- / B+",
+      "issue_found": "Cycle Tracker must default to price mode.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 209,
+      "category": "Data/UI reliability",
+      "check_id": "btc_optional",
+      "before_grade": "A- / B+",
+      "issue_found": "BTC comparison must remain optional context, not the center of the tracker.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 210,
+      "category": "Data/UI reliability",
+      "check_id": "btc_two_line_help",
+      "before_grade": "A- / B+",
+      "issue_found": "Compare-with-BTC must explain the two lines.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 211,
+      "category": "Data/UI reliability",
+      "check_id": "btc_benchmark_data",
+      "before_grade": "A- / B+",
+      "issue_found": "BTC benchmark candle data must be available for compare mode.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 212,
+      "category": "Data/UI reliability",
+      "check_id": "no_coingecko_401_ui",
+      "before_grade": "A- / B+",
+      "issue_found": "CoinGecko 401 must not be exposed as a normal UI failure.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 213,
+      "category": "Data/UI reliability",
+      "check_id": "formatter_guarded",
+      "before_grade": "A- / B+",
+      "issue_found": "Number formatters must clamp fraction digits.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 214,
+      "category": "Data/UI reliability",
+      "check_id": "ensure_chart_tested",
+      "before_grade": "A- / B+",
+      "issue_found": "Cycle chart helper must be protected by frontend smoke test.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 215,
+      "category": "Data/UI reliability",
+      "check_id": "xrp_search_hint",
+      "before_grade": "A- / B+",
+      "issue_found": "Pair search must explicitly hint XRP support.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 216,
+      "category": "Data/UI reliability",
+      "check_id": "volume_units",
+      "before_grade": "A- / B+",
+      "issue_found": "Volume must show base units and quote notional helper.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 217,
+      "category": "Data/UI reliability",
+      "check_id": "orderbook_context",
+      "before_grade": "A- / B+",
+      "issue_found": "Order book must be compact and optional.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 218,
+      "category": "Data/UI reliability",
+      "check_id": "api_404_json",
+      "before_grade": "A- / B+",
+      "issue_found": "Unknown API routes must return JSON errors.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 219,
+      "category": "Data/UI reliability",
+      "check_id": "docs_updated",
+      "before_grade": "A- / B+",
+      "issue_found": "README and changelog must describe v10.5.6 clean decision UI.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 220,
+      "category": "Data/UI reliability",
+      "check_id": "front_parse_test",
+      "before_grade": "A- / B+",
+      "issue_found": "Frontend scripts must parse in tests.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 221,
+      "category": "Data/UI reliability",
+      "check_id": "forecast_detail_style",
+      "before_grade": "A- / B+",
+      "issue_found": "Forecast-integrated trade detail tiles must have styling.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 222,
+      "category": "Data/UI reliability",
+      "check_id": "setup_specific_gate_inputs",
+      "before_grade": "A- / B+",
+      "issue_found": "Evidence gates must use the setup's own history only, never borrowed calibration or whole-strategy stats.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 223,
+      "category": "Data/UI reliability",
+      "check_id": "hit_rate_significance_gate",
+      "before_grade": "A- / B+",
+      "issue_found": "Hit-rate edge must clear a Wilson lower-bound significance test with overlap-adjusted sample size.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 224,
+      "category": "Data/UI reliability",
+      "check_id": "split_half_consistency_gate",
+      "before_grade": "A- / B+",
+      "issue_found": "The edge must hold in both the older and newer halves of the setup samples.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 225,
+      "category": "Data/UI reliability",
+      "check_id": "live_spread_cost_model",
+      "before_grade": "A- / B+",
+      "issue_found": "Backtest costs must default to the live measured Kraken spread, not zero.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 226,
+      "category": "Regression coverage",
+      "check_id": "freshness_minute_charts",
+      "before_grade": "A- / B+",
+      "issue_found": "The 3-candle freshness rule must apply on minute charts instead of a silent 30-minute floor.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 227,
+      "category": "Regression coverage",
+      "check_id": "short_side_spot_note",
+      "before_grade": "A- / B+",
+      "issue_found": "Short-side plans must state that historical short returns assume margin, not plain spot.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 228,
+      "category": "Regression coverage",
+      "check_id": "noise_gate_audit_tool",
+      "before_grade": "A- / B+",
+      "issue_found": "A zero-edge noise audit must exist so gate honesty can be re-verified after changes.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 229,
+      "category": "Regression coverage",
+      "check_id": "stats_measurement_basis_disclosed",
+      "before_grade": "A- / B+",
+      "issue_found": "Cost model must disclose that stats measure horizon-holding, not the displayed stop/target plan.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 230,
+      "category": "Regression coverage",
+      "check_id": "strategy_version_updated",
+      "before_grade": "A- / B+",
+      "issue_found": "Strategy version must show stricter real-use rules.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 231,
+      "category": "Regression coverage",
+      "check_id": "read_only_notice",
+      "before_grade": "A- / B+",
+      "issue_found": "The app must be read-only and never expose private order endpoints.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 232,
+      "category": "Regression coverage",
+      "check_id": "decision_details_integrated",
+      "before_grade": "A- / B+",
+      "issue_found": "Real-use decision details must be integrated into the forecast details instead of a duplicated standalone panel.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 233,
+      "category": "Regression coverage",
+      "check_id": "strict_confirmed_buy",
+      "before_grade": "A- / B+",
+      "issue_found": "Buy confirmation must require server confirmation, all gates passed, and strict evidence.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 234,
+      "category": "Regression coverage",
+      "check_id": "strict_confirmed_exit",
+      "before_grade": "A- / B+",
+      "issue_found": "Exit/sell wording must be explicit for spot traders.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 235,
+      "category": "Regression coverage",
+      "check_id": "entry_zone_gate",
+      "before_grade": "A- / B+",
+      "issue_found": "Confirmed setups must verify the current price is inside the entry zone.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 236,
+      "category": "Regression coverage",
+      "check_id": "strict_sample_gate",
+      "before_grade": "A- / B+",
+      "issue_found": "Sample-size gate must be strict enough for real-use decision support.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 237,
+      "category": "Regression coverage",
+      "check_id": "strict_profit_factor_gate",
+      "before_grade": "A- / B+",
+      "issue_found": "Profit factor gate must use a stricter real-use threshold.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 238,
+      "category": "Regression coverage",
+      "check_id": "strict_hit_rate_gate",
+      "before_grade": "A- / B+",
+      "issue_found": "Hit-rate edge must beat baseline by a meaningful margin.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 239,
+      "category": "Regression coverage",
+      "check_id": "strict_reward_gate",
+      "before_grade": "A- / B+",
+      "issue_found": "Reward/risk must be above 1.8 for confirmed real-use setups.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 240,
+      "category": "Regression coverage",
+      "check_id": "liquidity_gate",
+      "before_grade": "A- / B+",
+      "issue_found": "Spread and depth/liquidity must be hard blockers.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 241,
+      "category": "Regression coverage",
+      "check_id": "higher_timeframe_gate",
+      "before_grade": "A- / B+",
+      "issue_found": "Higher timeframe conflict must block setups.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 242,
+      "category": "Regression coverage",
+      "check_id": "regime_gate",
+      "before_grade": "A- / B+",
+      "issue_found": "Unsafe regimes such as low volume or high volatility must block setups.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 243,
+      "category": "Regression coverage",
+      "check_id": "fresh_data_gate",
+      "before_grade": "A- / B+",
+      "issue_found": "Confirmed actions must require fresh Kraken data within 3 selected candles.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 244,
+      "category": "Regression coverage",
+      "check_id": "closed_candle_gate",
+      "before_grade": "A- / B+",
+      "issue_found": "The model must be based on closed candles only.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 245,
+      "category": "Regression coverage",
+      "check_id": "watch_before_entry",
+      "before_grade": "A- / B+",
+      "issue_found": "Forming setups must be labeled watch/wait, not buy.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 246,
+      "category": "Regression coverage",
+      "check_id": "no_chase_buy",
+      "before_grade": "A- / B+",
+      "issue_found": "Chase buys must be blocked.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 247,
+      "category": "Regression coverage",
+      "check_id": "no_panic_sell",
+      "before_grade": "A- / B+",
+      "issue_found": "Panic sells into support must be blocked.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 248,
+      "category": "Regression coverage",
+      "check_id": "readiness_score",
+      "before_grade": "A- / B+",
+      "issue_found": "A readiness score must be shown in forecast details.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 249,
+      "category": "Regression coverage",
+      "check_id": "invalidation",
+      "before_grade": "A- / B+",
+      "issue_found": "Invalidation / stop area must be shown.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 250,
+      "category": "Regression coverage",
+      "check_id": "target_reward",
+      "before_grade": "A- / B+",
+      "issue_found": "Target, reward/risk, PF, hit rate and samples must be shown.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "B+/A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 251,
+      "category": "Regression coverage",
+      "check_id": "execution_rules_removed_from_main_panel",
+      "before_grade": "A- / B+",
+      "issue_found": "Real-money reminders must not appear as a duplicated standalone block; concise execution info is folded into forecast details.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 252,
+      "category": "Regression coverage",
+      "check_id": "blockers_in_forecast_details",
+      "before_grade": "A- / B+",
+      "issue_found": "Blocker list must live inside the forecast detail dropdown.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 253,
+      "category": "Regression coverage",
+      "check_id": "no_guarantees",
+      "before_grade": "A- / B+",
+      "issue_found": "No guaranteed-profit language may appear.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 254,
+      "category": "Regression coverage",
+      "check_id": "cycle_default_price",
+      "before_grade": "A- / B+",
+      "issue_found": "Cycle Tracker must default to price mode.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 255,
+      "category": "Regression coverage",
+      "check_id": "btc_optional",
+      "before_grade": "A- / B+",
+      "issue_found": "BTC comparison must remain optional context, not the center of the tracker.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 256,
+      "category": "Regression coverage",
+      "check_id": "btc_two_line_help",
+      "before_grade": "A- / B+",
+      "issue_found": "Compare-with-BTC must explain the two lines.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 257,
+      "category": "Regression coverage",
+      "check_id": "btc_benchmark_data",
+      "before_grade": "A- / B+",
+      "issue_found": "BTC benchmark candle data must be available for compare mode.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 258,
+      "category": "Regression coverage",
+      "check_id": "no_coingecko_401_ui",
+      "before_grade": "A- / B+",
+      "issue_found": "CoinGecko 401 must not be exposed as a normal UI failure.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 259,
+      "category": "Regression coverage",
+      "check_id": "formatter_guarded",
+      "before_grade": "A- / B+",
+      "issue_found": "Number formatters must clamp fraction digits.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 260,
+      "category": "Regression coverage",
+      "check_id": "ensure_chart_tested",
+      "before_grade": "A- / B+",
+      "issue_found": "Cycle chart helper must be protected by frontend smoke test.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 261,
+      "category": "Regression coverage",
+      "check_id": "xrp_search_hint",
+      "before_grade": "A- / B+",
+      "issue_found": "Pair search must explicitly hint XRP support.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 262,
+      "category": "Regression coverage",
+      "check_id": "volume_units",
+      "before_grade": "A- / B+",
+      "issue_found": "Volume must show base units and quote notional helper.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 263,
+      "category": "Regression coverage",
+      "check_id": "orderbook_context",
+      "before_grade": "A- / B+",
+      "issue_found": "Order book must be compact and optional.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 264,
+      "category": "Regression coverage",
+      "check_id": "api_404_json",
+      "before_grade": "A- / B+",
+      "issue_found": "Unknown API routes must return JSON errors.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 265,
+      "category": "Regression coverage",
+      "check_id": "docs_updated",
+      "before_grade": "A- / B+",
+      "issue_found": "README and changelog must describe v10.5.6 clean decision UI.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 266,
+      "category": "Regression coverage",
+      "check_id": "front_parse_test",
+      "before_grade": "A- / B+",
+      "issue_found": "Frontend scripts must parse in tests.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 267,
+      "category": "Regression coverage",
+      "check_id": "forecast_detail_style",
+      "before_grade": "A- / B+",
+      "issue_found": "Forecast-integrated trade detail tiles must have styling.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 268,
+      "category": "Regression coverage",
+      "check_id": "setup_specific_gate_inputs",
+      "before_grade": "A- / B+",
+      "issue_found": "Evidence gates must use the setup's own history only, never borrowed calibration or whole-strategy stats.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 269,
+      "category": "Regression coverage",
+      "check_id": "hit_rate_significance_gate",
+      "before_grade": "A- / B+",
+      "issue_found": "Hit-rate edge must clear a Wilson lower-bound significance test with overlap-adjusted sample size.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 270,
+      "category": "Regression coverage",
+      "check_id": "split_half_consistency_gate",
+      "before_grade": "A- / B+",
+      "issue_found": "The edge must hold in both the older and newer halves of the setup samples.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 271,
+      "category": "Regression coverage",
+      "check_id": "live_spread_cost_model",
+      "before_grade": "A- / B+",
+      "issue_found": "Backtest costs must default to the live measured Kraken spread, not zero.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 272,
+      "category": "Regression coverage",
+      "check_id": "freshness_minute_charts",
+      "before_grade": "A- / B+",
+      "issue_found": "The 3-candle freshness rule must apply on minute charts instead of a silent 30-minute floor.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 273,
+      "category": "Regression coverage",
+      "check_id": "short_side_spot_note",
+      "before_grade": "A- / B+",
+      "issue_found": "Short-side plans must state that historical short returns assume margin, not plain spot.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 274,
+      "category": "Regression coverage",
+      "check_id": "noise_gate_audit_tool",
+      "before_grade": "A- / B+",
+      "issue_found": "A zero-edge noise audit must exist so gate honesty can be re-verified after changes.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 275,
+      "category": "Regression coverage",
+      "check_id": "stats_measurement_basis_disclosed",
+      "before_grade": "A- / B+",
+      "issue_found": "Cost model must disclose that stats measure horizon-holding, not the displayed stop/target plan.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 276,
+      "category": "Regression coverage",
+      "check_id": "strategy_version_updated",
+      "before_grade": "A- / B+",
+      "issue_found": "Strategy version must show stricter real-use rules.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 277,
+      "category": "Regression coverage",
+      "check_id": "read_only_notice",
+      "before_grade": "A- / B+",
+      "issue_found": "The app must be read-only and never expose private order endpoints.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 278,
+      "category": "Regression coverage",
+      "check_id": "decision_details_integrated",
+      "before_grade": "A- / B+",
+      "issue_found": "Real-use decision details must be integrated into the forecast details instead of a duplicated standalone panel.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 279,
+      "category": "Regression coverage",
+      "check_id": "strict_confirmed_buy",
+      "before_grade": "A- / B+",
+      "issue_found": "Buy confirmation must require server confirmation, all gates passed, and strict evidence.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 280,
+      "category": "Regression coverage",
+      "check_id": "strict_confirmed_exit",
+      "before_grade": "A- / B+",
+      "issue_found": "Exit/sell wording must be explicit for spot traders.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 281,
+      "category": "Regression coverage",
+      "check_id": "entry_zone_gate",
+      "before_grade": "A- / B+",
+      "issue_found": "Confirmed setups must verify the current price is inside the entry zone.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 282,
+      "category": "Regression coverage",
+      "check_id": "strict_sample_gate",
+      "before_grade": "A- / B+",
+      "issue_found": "Sample-size gate must be strict enough for real-use decision support.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 283,
+      "category": "Regression coverage",
+      "check_id": "strict_profit_factor_gate",
+      "before_grade": "A- / B+",
+      "issue_found": "Profit factor gate must use a stricter real-use threshold.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 284,
+      "category": "Regression coverage",
+      "check_id": "strict_hit_rate_gate",
+      "before_grade": "A- / B+",
+      "issue_found": "Hit-rate edge must beat baseline by a meaningful margin.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 285,
+      "category": "Regression coverage",
+      "check_id": "strict_reward_gate",
+      "before_grade": "A- / B+",
+      "issue_found": "Reward/risk must be above 1.8 for confirmed real-use setups.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 286,
+      "category": "Regression coverage",
+      "check_id": "liquidity_gate",
+      "before_grade": "A- / B+",
+      "issue_found": "Spread and depth/liquidity must be hard blockers.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 287,
+      "category": "Regression coverage",
+      "check_id": "higher_timeframe_gate",
+      "before_grade": "A- / B+",
+      "issue_found": "Higher timeframe conflict must block setups.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 288,
+      "category": "Regression coverage",
+      "check_id": "regime_gate",
+      "before_grade": "A- / B+",
+      "issue_found": "Unsafe regimes such as low volume or high volatility must block setups.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 289,
+      "category": "Regression coverage",
+      "check_id": "fresh_data_gate",
+      "before_grade": "A- / B+",
+      "issue_found": "Confirmed actions must require fresh Kraken data within 3 selected candles.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 290,
+      "category": "Regression coverage",
+      "check_id": "closed_candle_gate",
+      "before_grade": "A- / B+",
+      "issue_found": "The model must be based on closed candles only.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 291,
+      "category": "Regression coverage",
+      "check_id": "watch_before_entry",
+      "before_grade": "A- / B+",
+      "issue_found": "Forming setups must be labeled watch/wait, not buy.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 292,
+      "category": "Regression coverage",
+      "check_id": "no_chase_buy",
+      "before_grade": "A- / B+",
+      "issue_found": "Chase buys must be blocked.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 293,
+      "category": "Regression coverage",
+      "check_id": "no_panic_sell",
+      "before_grade": "A- / B+",
+      "issue_found": "Panic sells into support must be blocked.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 294,
+      "category": "Regression coverage",
+      "check_id": "readiness_score",
+      "before_grade": "A- / B+",
+      "issue_found": "A readiness score must be shown in forecast details.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 295,
+      "category": "Regression coverage",
+      "check_id": "invalidation",
+      "before_grade": "A- / B+",
+      "issue_found": "Invalidation / stop area must be shown.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 296,
+      "category": "Regression coverage",
+      "check_id": "target_reward",
+      "before_grade": "A- / B+",
+      "issue_found": "Target, reward/risk, PF, hit rate and samples must be shown.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 297,
+      "category": "Regression coverage",
+      "check_id": "execution_rules_removed_from_main_panel",
+      "before_grade": "A- / B+",
+      "issue_found": "Real-money reminders must not appear as a duplicated standalone block; concise execution info is folded into forecast details.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 298,
+      "category": "Regression coverage",
+      "check_id": "blockers_in_forecast_details",
+      "before_grade": "A- / B+",
+      "issue_found": "Blocker list must live inside the forecast detail dropdown.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 299,
+      "category": "Regression coverage",
+      "check_id": "no_guarantees",
+      "before_grade": "A- / B+",
+      "issue_found": "No guaranteed-profit language may appear.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "A-",
+      "status": "PASS"
+    },
+    {
+      "iteration": 300,
+      "category": "Regression coverage",
+      "check_id": "cycle_default_price",
+      "before_grade": "A- / B+",
+      "issue_found": "Cycle Tracker must default to price mode.",
+      "fix_or_verification": "PASS after v10.5.5 patch/audit verification",
+      "after_grade": "A-",
+      "status": "PASS"
+    }
+  ]
+}

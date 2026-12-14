@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Twitch's Trading Tracker</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <script defer src="https://unpkg.com/lightweight-charts@4.1.3/dist/lightweight-charts.standalone.production.js" integrity="sha384-JZigAjwiaZtkUbA44CWkPaT3iBb/mU5pO6QOANp+OqHd4q+1+7MG1kzp2OOP9ZfP" crossorigin="anonymous"></script>
+  <script defer src="./app.js"></script>
+  <script defer src="./cycleTracker.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">T</div>
+        <div>
+          <h1>Twitch's Trading Tracker</h1>
+          <p>Read-only real-use decision dashboard</p>
+        </div>
+      </div>
+
+      <section class="panel controls-panel">
+        <label for="quoteFilter">Market</label>
+        <select id="quoteFilter">
+          <option value="CAD" selected>CAD pairs</option>
+          <option value="USD">USD pairs</option>
+          <option value="USDT">USDT pairs</option>
+          <option value="EUR">EUR pairs</option>
+          <option value="GBP">GBP pairs</option>
+          <option value="ALL">All Kraken pairs</option>
+        </select>
+
+        <label for="displayCurrencySelect">Display currency</label>
+        <select id="displayCurrencySelect">
+          <option value="NATIVE">Native pair quote</option>
+          <option value="CAD" selected>CAD estimate</option>
+          <option value="USD">USD estimate</option>
+        </select>
+        <p class="tiny muted">Charts stay in the real Kraken pair. Estimates convert the numbers for easier copy-trading.</p>
+
+        <label for="pairSearch">Search coin</label>
+        <input id="pairSearch" placeholder="ETH, BTC, SOL, XRP..." />
+
+        <label for="pairSelect">Pair</label>
+        <select id="pairSelect"></select>
+
+        <label for="timeframeSelect">Timeframe</label>
+        <select id="timeframeSelect">
+          <option value="1">1 min</option>
+          <option value="5">5 min</option>
+          <option value="15" selected>15 min</option>
+          <option value="30">30 min</option>
+          <option value="60">1 hour</option>
+          <option value="240">4 hour</option>
+          <option value="1440">1 day</option>
+          <option value="10080">1 week</option>
+        </select>
+
+        <label for="timezoneSelect">Chart timezone</label>
+        <select id="timezoneSelect">
+          <option value="LOCAL" selected>My Mac time</option>
+          <option value="UTC">UTC</option>
+          <option value="America/Toronto">Toronto / Ontario</option>
+          <option value="America/New_York">New York</option>
+          <option value="Europe/London">London</option>
+          <option value="Europe/Paris">Paris</option>
+          <option value="Asia/Dubai">Dubai</option>
+          <option value="Asia/Kolkata">India</option>
+          <option value="Asia/Tokyo">Tokyo</option>
+        </select>
+        <p class="tiny muted">This only changes the time labels on the chart. Kraken candle data stays the same.</p>
+
+        <label for="xAxisStyleSelect">X-axis labels</label>
+        <select id="xAxisStyleSelect">
+          <option value="CLEAN" selected>Clean</option>
+          <option value="STACKED">Detailed</option>
+          <option value="COMPACT">Compact</option>
+        </select>
+        <p class="tiny muted">Hover a candle for the full date and time. Clean mode keeps the chart readable.</p>
+
+        <label for="chartDetailSelect">Chart detail</label>
+        <select id="chartDetailSelect">
+          <option value="CLEAN" selected>Latest only</option>
+          <option value="SIGNALS">Signal history</option>
+          <option value="FULL">Full</option>
+        </select>
+        <p class="tiny muted">Latest only shows the current server trade-plan marker. Signal history uses backend outcome-log markers.</p>
+
+        <label class="checkbox-row"><input id="emaToggle" type="checkbox" checked /> Show EMA 21/50 lines</label>
+        <label class="checkbox-row"><input id="ema9Toggle" type="checkbox" /> Show EMA 9 fast line</label>
+        <label class="checkbox-row"><input id="markersToggle" type="checkbox" checked /> Show signal markers</label>
+        <label class="checkbox-row"><input id="levelsToggle" type="checkbox" checked /> Show support/resistance</label>
+        <label class="checkbox-row"><input id="bollingerToggle" type="checkbox" /> Show Bollinger bands</label>
+        <label class="checkbox-row"><input id="projectionToggle" type="checkbox" checked /> Show short projection</label>
+
+        <button id="refreshButton" type="button">Refresh now</button>
+        <p class="small muted">No Kraken login. No API key. No trades. Just market data.</p>
+      </section>
+
+      <section class="panel watchlist-panel">
+        <div class="panel-header">
+          <h2>Watchlist</h2>
+          <button id="addWatchButton" type="button" class="ghost-button">Add</button>
+        </div>
+        <div id="watchlist" class="watchlist"></div>
+      </section>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Selected market</p>
+          <h2 id="selectedTitle">Loading...</h2>
+        </div>
+        <div class="status-pill" id="statusPill">Checking Kraken</div>
+      </header>
+
+      <section class="metrics-grid">
+        <article class="metric-card large-signal" id="signalCard">
+          <span class="metric-label">Signal</span>
+          <strong id="signalText">—</strong>
+          <p id="signalSubtext">Waiting for candle data.</p>
+        </article>
+        <article class="metric-card">
+          <span class="metric-label">Last price</span>
+          <strong id="lastPrice">—</strong>
+          <p id="priceChange">—</p>
+        </article>
+        <article class="metric-card">
+          <span class="metric-label">24h volume</span>
+          <strong id="volume24h">—</strong>
+          <p id="volumeTrend">—</p>
+        </article>
+        <article class="metric-card">
+          <span class="metric-label">Risk</span>
+          <strong id="riskText">—</strong>
+          <p id="riskSubtext">—</p>
+        </article>
+      </section>
+
+
+      <section class="forecast-grid">
+        <article class="panel forecast-panel">
+          <div class="panel-header">
+            <div>
+              <h2>Next few hours</h2>
+              <p class="muted">Crypto projection from public Kraken OHLC indicators and a measured backtest, not financial advice or a guarantee.</p>
+            </div>
+            <span id="forecastBadge" class="badge">Waiting</span>
+          </div>
+          <div id="forecastBody" class="forecast-body"></div>
+        </article>
+      </section>
+
+      <section class="chart-grid">
+        <article class="panel chart-panel main-chart-panel">
+          <div class="panel-header">
+            <div>
+              <h2>Price trend</h2>
+              <p class="muted">Clean candles focused on the latest market position. Optional EMA lines, support/resistance and projection.</p>
+              <div class="marker-legend"><span>▲ BUY setup</span><span>▼ SELL warning</span><span>● WATCH</span><span>■ BLOCKED</span><span>closed candles only</span></div>
+            </div>
+            <button id="openCycleTracker" type="button" class="cycle-open-btn">Cycle Tracker</button>
+          </div>
+          <div id="priceChart" class="chart"></div>
+        </article>
+
+        <article class="panel chart-panel">
+          <div class="panel-header">
+            <div>
+              <h2>Volume & market pressure</h2>
+              <p class="muted">Candle volume, spread, liquidity, and nearby buy/sell walls.</p>
+            </div>
+          </div>
+          <div id="volumeSummary" class="volume-summary"></div>
+          <div id="volumeChartAxisLabel" class="mini-chart-axis-label muted small">Y-axis: base-asset volume per candle</div>
+          <div id="volumeChart" class="mini-chart"></div>
+          <details class="orderbook-details">
+            <summary>Show compact order book</summary>
+            <div id="orderBook" class="orderbook-list"></div>
+          </details>
+        </article>
+      </section>
+
+      <section class="insight-grid">
+        <article class="panel">
+          <div class="panel-header"><h2>Decision areas</h2></div>
+          <div id="areaZones" class="levels"></div>
+        </article>
+        <article class="panel">
+          <div class="panel-header"><h2>Why this could fail</h2></div>
+          <div id="whyNotBuy" class="reasons"></div>
+        </article>
+        <article class="panel">
+          <div class="panel-header"><h2>Evidence gates</h2></div>
+          <div id="tradeChecklist" class="checklist"></div>
+        </article>
+      </section>
+
+      <section class="details-grid">
+        <article class="panel">
+          <div class="panel-header">
+            <h2>Indicators</h2>
+          </div>
+          <div id="indicatorList" class="indicator-list"></div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-header">
+            <h2>Why this signal?</h2>
+          </div>
+          <div id="reasons" class="reasons"></div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-header">
+            <h2>Levels</h2>
+          </div>
+          <div id="levels" class="levels"></div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <!-- ============================================================
+       Cycle Tracker overlay panel.
+       Opens on top of the tracker without disturbing the main dashboard.
+       ============================================================ -->
+  <div id="cycleTracker" class="cycle-overlay" aria-hidden="true">
+    <div class="cycle-panel" role="dialog" aria-modal="true" aria-labelledby="cycleTitle">
+      <header class="cycle-topbar">
+        <div>
+          <h2 id="cycleTitle">Cycle Tracker</h2>
+          <p class="muted" id="cycleSubtitle">Select a pair to begin.</p>
+        </div>
+        <div class="cycle-topbar-controls">
+          <label>Mode
+            <select id="cycleMode">
+              <option value="price" selected>Price</option>
+              <option value="normalized">Normalized return</option>
+              <option value="btc">Compare with BTC</option>
+              <option value="drawdown">Drawdown</option>
+              <option value="halving">Market context</option>
+              <option value="fractal">Fractal compare</option>
+            </select>
+          </label>
+          <label>From <input type="date" id="cycleFrom" /></label>
+          <label>To <input type="date" id="cycleTo" /></label>
+          <label class="checkbox-row"><input id="cycleShowHalvings" type="checkbox" checked /> Market context markers</label>
+          <label class="checkbox-row"><input id="cycleShowPivots" type="checkbox" checked /> Auto pivots</label>
+          <label class="checkbox-row"><input id="cycleShowUserMarkers" type="checkbox" checked /> User markers</label>
+          <button id="cycleReload" type="button">Reload data</button>
+          <button id="cycleClose" type="button" class="ghost-button" aria-label="Close Cycle Tracker">Close ✕</button>
+        </div>
+      </header>
+
+      <div class="cycle-body">
+        <aside class="cycle-side">
+          <section class="cycle-block">
+            <div class="panel-header compact"><h3>Markers</h3><button id="cycleAddMarker" type="button" class="ghost-button">Add</button></div>
+            <div class="cycle-marker-filter">
+              <select id="cycleMarkerFilter">
+                <option value="ALL" selected>All types</option>
+                <option value="halving">Market context marker</option>
+                <option value="cycle_low">Cycle low</option>
+                <option value="cycle_high">Cycle high</option>
+                <option value="local_low">Local low</option>
+                <option value="local_high">Local high</option>
+                <option value="breakout">Breakout</option>
+                <option value="retest">Retest</option>
+                <option value="crash">Crash</option>
+                <option value="accumulation">Accumulation</option>
+                <option value="distribution">Distribution</option>
+                <option value="catalyst">Legal/news catalyst</option>
+                <option value="user">User marker</option>
+              </select>
+            </div>
+            <ul id="cycleMarkerList" class="cycle-marker-list"></ul>
+            <div class="cycle-marker-actions">
+              <button id="cycleExportMarkers" type="button" class="ghost-button">Export JSON</button>
+              <button id="cycleExportCsv" type="button" class="ghost-button">Export CSV</button>
+              <label class="ghost-button import-label">Import JSON<input type="file" id="cycleImportMarkers" accept="application/json,.json" hidden /></label>
+            </div>
+            <div id="cycleMarkerStatus" class="cycle-inline-status" role="status" aria-live="polite"></div>
+          </section>
+
+          <details class="cycle-advanced-details">
+            <summary>Show advanced cycle tools</summary>
+          <section class="cycle-block cycle-advanced-block">
+            <div class="panel-header compact"><h3>Fractal compare</h3></div>
+            <div class="cycle-fractal-inputs">
+              <label>A start <input type="date" id="cycleAStart" /></label>
+              <label>A end <input type="date" id="cycleAEnd" /></label>
+              <label>B start <input type="date" id="cycleBStart" /></label>
+              <label>B end <input type="date" id="cycleBEnd" /></label>
+              <button id="cycleRunFractal" type="button">Compare ranges</button>
+            </div>
+            <div id="cycleFractalResult" class="cycle-fractal-result"></div>
+          </section>
+
+          <section class="cycle-block">
+            <div class="panel-header compact"><h3>Trade planning + conservative allocation</h3></div>
+            <div class="cycle-trade-planner">
+              <label>Account size <input type="number" id="tpAccount" placeholder="10000" step="any" /></label>
+              <label>Risk % <input type="number" id="tpRiskPct" placeholder="1" step="0.1" /></label>
+              <label>Entry <input type="number" id="tpEntry" step="any" /></label>
+              <label>Stop <input type="number" id="tpStop" step="any" /></label>
+              <label>Target <input type="number" id="tpTarget" step="any" /></label>
+              <label>Fee % <input type="number" id="tpFeePct" placeholder="0.26" step="0.01" /></label>
+              <label>Slippage % <input type="number" id="tpSlipPct" placeholder="0.05" step="0.01" /></label>
+              <label>Current units held <input type="number" id="tpHeldUnits" placeholder="0" step="any" /></label>
+              <label>Average buy price <input type="number" id="tpAvgPrice" placeholder="optional" step="any" /></label>
+              <label>Cash available <input type="number" id="tpCashAvailable" placeholder="0" step="any" /></label>
+              <label>Max portfolio allocation % <input type="number" id="tpMaxAllocPct" placeholder="25" step="0.1" /></label>
+              <label>Signal quality
+                <select id="tpSignalQuality">
+                  <option value="blocked">Blocked / no edge</option>
+                  <option value="watch">Watch only</option>
+                  <option value="confirmed">Confirmed setup</option>
+                  <option value="exit">Exit / avoid new buy</option>
+                </select>
+              </label>
+              <label>Cycle position
+                <select id="tpCyclePosition">
+                  <option value="early">Early / accumulation</option>
+                  <option value="mid" selected>Mid cycle / normal</option>
+                  <option value="late">Late / stretched</option>
+                  <option value="riskoff">Risk-off / uncertain</option>
+                </select>
+              </label>
+              <button id="tpCompute" type="button">Calculate</button>
+              <div id="tpResult" class="cycle-tp-result"></div>
+              <div id="tpAllocationResult" class="cycle-tp-result allocation-result"></div>
+              <p class="tiny muted">Read-only planning only. This does not place trades, does not connect to private Kraken endpoints, and should not override your own risk limit.</p>
+            </div>
+          </section>
+          </details>
+        </aside>
+
+        <div class="cycle-center">
+          <div id="cycleWarnings" class="cycle-warnings"></div>
+          <div id="cycleModeHelp" class="cycle-mode-help"></div>
+          <div id="cycleChart" class="cycle-chart"></div>
+          <div id="cycleChartLegend" class="cycle-chart-legend"></div>
+          <div class="cycle-bottom">
+            <section class="cycle-block">
+              <div class="panel-header compact"><h3>Range stats</h3></div>
+              <div id="cycleStats" class="cycle-stats"></div>
+            </section>
+            <section class="cycle-block">
+              <div class="panel-header compact"><h3>Market context</h3></div>
+              <div id="cycleHalvingTable" class="cycle-halving-table"></div>
+            </section>
+            <section class="cycle-block">
+              <div class="panel-header compact"><h3>Analysis summary</h3></div>
+              <div id="cycleObservations" class="cycle-observations"></div>
+            </section>
+          </div>
+        </div>
+
+        <aside class="cycle-side cycle-side-right">
+          <details class="cycle-advanced-details">
+            <summary>Show benchmark + data source</summary>
+            <section class="cycle-block cycle-advanced-block">
+              <div class="panel-header compact"><h3>Optional market benchmark</h3></div>
+              <div id="cycleBtcCompare" class="cycle-btc-compare"></div>
+            </section>
+            <section class="cycle-block cycle-advanced-block">
+              <div class="panel-header compact"><h3>Data source</h3></div>
+              <div id="cycleSourceInfo" class="cycle-source-info"></div>
+            </section>
+          </details>
+        </aside>
+      </div>
+
+      <footer class="cycle-footer">
+        <span>Selected-asset analysis is primary. BTC is optional market background, not a prediction or financial advice.</span>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Marker editor modal -->
+  <div id="cycleMarkerModal" class="cycle-modal" aria-hidden="true">
+    <div class="cycle-modal-inner" role="dialog" aria-modal="true">
+      <h3 id="cycleMarkerModalTitle">Add marker</h3>
+      <label>Date <input type="date" id="cmDate" /></label>
+      <label>Label <input type="text" id="cmLabel" placeholder="e.g. Retest of prior high" /></label>
+      <label>Type
+        <select id="cmType">
+          <option value="user">User marker</option>
+          <option value="cycle_low">Cycle low</option>
+          <option value="cycle_high">Cycle high</option>
+          <option value="local_low">Local low</option>
+          <option value="local_high">Local high</option>
+          <option value="breakout">Breakout</option>
+          <option value="retest">Retest</option>
+          <option value="crash">Crash</option>
+          <option value="accumulation">Accumulation</option>
+          <option value="distribution">Distribution</option>
+          <option value="catalyst">Legal/news catalyst</option>
+        </select>
+      </label>
+      <label>Notes <textarea id="cmNotes" rows="3" placeholder="Optional context"></textarea></label>
+      <p class="tiny muted">Manually added markers are labelled <strong>user</strong> and are never treated as proven facts.</p>
+      <div id="cmError" class="cycle-inline-error" role="alert" aria-live="assertive"></div>
+      <div class="cycle-modal-actions">
+        <button id="cmCancel" type="button" class="ghost-button">Cancel</button>
+        <button id="cmSave" type="button">Save marker</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

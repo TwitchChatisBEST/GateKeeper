@@ -1,0 +1,20 @@
+{
+  "name": "twitchs-trading-tracker",
+  "version": "10.10.0",
+  "description": "Read-only Kraken crypto tracker with strict closed-candle decision support, conservative real-use gates, executive decision hierarchy, signal-density control, and premium V10.10 UI consistency.",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test",
+    "audit:real-use": "node tools/realUseAudit.mjs",
+    "audit:noise": "node tools/noiseGateAudit.mjs"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
