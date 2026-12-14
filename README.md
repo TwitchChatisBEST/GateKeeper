@@ -1,8 +1,8 @@
-# Twitch's Trading Tracker v10.7.0
+# Twitch's Trading Tracker v10.10.0
 
 Read-only Kraken crypto tracker focused on strict real-use decision support. It can show confirmed buy/exit setups, entry zones, invalidation, target/reward, blockers, BTC context, and execution rules. It cannot place trades, cannot modify orders, and does not guarantee profit.
 
-## v10.7.0 focus
+## v10.10.0 focus
 
 This pass keeps the v10.5.7 strict statistical gates and adds a conservative cycle-allocation planner for real-money decision support. The tracker still cannot trade, cannot connect to private Kraken endpoints, and cannot guarantee results. The new allocation helper converts signal quality, cycle position, existing holdings, average entry, cash available, max allocation cap, stop-risk budget, and reward/risk into a conservative percentage/amount recommendation.
 
