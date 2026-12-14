@@ -6,7 +6,7 @@ Read-only Kraken crypto tracker focused on strict real-use decision support. It 
 
 Visual, interaction, and signal-clarity release. The Cycle Tracker keeps advanced tools and data sources behind expandable controls, buttons and controls have consistent interaction states, the dashboard has more visual depth, and the chart limits repeated signal markers so only the strongest one in each area is shown. Trading scope is unchanged: read-only, no private Kraken endpoints, no trade execution.
 
-## v10.07.0
+## v10.7.0
 
 This pass keeps the v10.5.7 strict statistical gates and adds a conservative cycle-allocation planner for real-money decision support. The tracker still cannot trade, cannot connect to private Kraken endpoints, and cannot guarantee results. The new allocation helper converts signal quality, cycle position, existing holdings, average entry, cash available, max allocation cap, stop-risk budget, and reward/risk into a conservative percentage/amount recommendation.
 
