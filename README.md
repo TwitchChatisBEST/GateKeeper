@@ -1,8 +1,12 @@
-# Twitch's Trading Tracker v10.7.0
+# GateKeeper v10.10.0
 
 Read-only Kraken crypto tracker focused on strict real-use decision support. It can show confirmed buy/exit setups, entry zones, invalidation, target/reward, blockers, BTC context, and execution rules. It cannot place trades, cannot modify orders, and does not guarantee profit.
 
-## v10.7.0 focus
+## v10.10.0 focus
+
+Visual, interaction, and signal-clarity release. The Cycle Tracker keeps advanced tools and data sources behind expandable controls, buttons and controls have consistent interaction states, the dashboard has more visual depth, and the chart limits repeated signal markers so only the strongest one in each area is shown. Trading scope is unchanged: read-only, no private Kraken endpoints, no trade execution.
+
+## v10.7.0
 
 This pass keeps the v10.5.7 strict statistical gates and adds a conservative cycle-allocation planner for real-money decision support. The tracker still cannot trade, cannot connect to private Kraken endpoints, and cannot guarantee results. The new allocation helper converts signal quality, cycle position, existing holdings, average entry, cash available, max allocation cap, stop-risk budget, and reward/risk into a conservative percentage/amount recommendation.
 
@@ -40,10 +44,9 @@ http://localhost:3000
 
 ## Verification result for this build
 
-- `npm test`: 68 pass, 0 fail.
+- `npm test`: 71 pass, 0 fail.
 - `npm run audit:real-use`: 300 / 300 checks passed. Note: these are source-level guardrail checks (they verify the safety logic exists and is wired up); they are not a profitability test.
-- `npm run audit:noise`: zero-edge false-positive audit. On fat-tailed volatility-clustered random walks (no real edge by construction), old statistical gates were fooled on ~0.3% of series at horizon 1 and ~3.3% at horizon 6; the v10.5.7 gates reduce that to 0.0% and ~0.5%. Scanning many pairs and timeframes multiplies whatever false-positive rate remains, so a confirmation is a filter, never proof.
-
+- `npm run audit:noise`: zero-edge false-positive audit. On fat-tailed volatility-clustered random walks (no real edge by construction), old statistical gates were fooled on 0.3% of series at horizon 1; the current gates reduce that to 0.0% (an earlier build measured ~3.3% → ~0.5% at horizon 6). Scanning many pairs and timeframes multiplies whatever false-positive rate remains, so a confirmation is a filter, never proof.
 ## How to use it safely
 
 Use the tracker as a decision-support dashboard. Treat `BUY SETUP CONFIRMED` or `SELL / EXIT SETUP CONFIRMED` as a setup that passed the app's strict gates, not as a guarantee. For real-money use, refresh the tracker, confirm Kraken price is still inside the entry zone, confirm spread/order book did not change, place your invalidation before entry, and risk a fixed small fraction per trade (1% of trading capital or less) so a losing streak is survivable — with any realistic hit rate, streaks of 5+ losses are normal. Use the allocation planner as a conservative cap, not a command. SELL/EXIT on plain spot means exit or stand aside; short-side historical returns in the stats assume margin shorting.
