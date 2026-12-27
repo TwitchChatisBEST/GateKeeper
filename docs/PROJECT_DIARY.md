@@ -1,4 +1,4 @@
-# Twitch's Trading Tracker Engineering Diary
+# GateKeeper Engineering Diary
 
 This file is the seed for the final project diary. The final diary should be written when the tracker is considered complete enough for long-term use and should document the project from day one through final stabilization.
 

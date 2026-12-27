@@ -66,11 +66,9 @@ select {
   width: 48px;
   height: 48px;
   border-radius: 16px;
-  background: linear-gradient(135deg, #ff174d, #b026ff 58%, #7c3aed);
-  display: grid;
-  place-items: center;
-  font-weight: 900;
-  font-size: 1.25rem;
+  display: block;
+  flex-shrink: 0;
+  object-fit: cover;
   box-shadow: 0 0 28px rgba(176, 38, 255, 0.45), var(--shadow);
 }
 

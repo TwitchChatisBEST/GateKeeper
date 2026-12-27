@@ -1,5 +1,5 @@
 {
-  "name": "twitchs-trading-tracker",
+  "name": "gatekeeper",
   "version": "10.10.0",
   "description": "Read-only Kraken crypto tracker with strict closed-candle decision support, conservative real-use gates, executive decision hierarchy, signal-density control, and premium V10.10 UI consistency.",
   "main": "server.js",

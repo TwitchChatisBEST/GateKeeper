@@ -2,7 +2,7 @@
 
 ## Mission
 
-Twitch's Trading Tracker is a read-only Kraken decision-support dashboard for real-money, low-risk crypto analysis. It must never place trades, request private Kraken keys, or claim guaranteed outcomes. Its job is to present strict closed-candle setups, evidence gates, freshness, liquidity, entry/invalidation/target context, and conservative allocation guidance.
+GateKeeper is a read-only Kraken decision-support dashboard for real-money, low-risk crypto analysis. It must never place trades, request private Kraken keys, or claim guaranteed outcomes. Its job is to present strict closed-candle setups, evidence gates, freshness, liquidity, entry/invalidation/target context, and conservative allocation guidance.
 
 ## Brain workflow used
 

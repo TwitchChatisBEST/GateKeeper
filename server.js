@@ -112,7 +112,7 @@ async function krakenGet(endpoint, params = {}, ttl = CACHE_TTL_MS) {
 
   const response = await fetch(url, {
     headers: {
-      'User-Agent': 'twitchs-trading-tracker/1.7 read-only local app'
+      'User-Agent': 'gatekeeper/1.7 read-only local app'
     }
   });
 
@@ -852,7 +852,7 @@ app.use((_req, res) => {
 
 if (process.argv[1] && path.resolve(process.argv[1]) === __filename) {
   app.listen(PORT, () => {
-    console.log(`Twitch's Trading Tracker running at http://localhost:${PORT}`);
+    console.log(`GateKeeper running at http://localhost:${PORT}`);
     console.log('Read-only mode: no private API keys, no trading permissions, no order endpoints.');
   });
 }
